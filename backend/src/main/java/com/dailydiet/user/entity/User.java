@@ -47,12 +47,15 @@ public class User {
     // ===== 训练水平 =====
 
     /** 深蹲 1RM（一次性最大负重），单位 kg；null 或 0 视为未填 */
+    @TableField("squat_1rm")
     private BigDecimal squat1rm;
 
     /** 卧推 1RM，单位 kg */
+    @TableField("bench_1rm")
     private BigDecimal bench1rm;
 
     /** 硬拉 1RM，单位 kg */
+    @TableField("deadlift_1rm")
     private BigDecimal deadlift1rm;
 
     /** 训练等级：0=未填/默认，1=久坐，2=轻度活动，3=规律力量训练，4=高强度 */
