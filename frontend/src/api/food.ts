@@ -13,6 +13,10 @@ export interface Food {
   proteinG: number;
   fatG: number;
   carboG: number;
+  /** 钠，单位 mg / 100g */
+  sodiumMg: number;
+  /** 钾，单位 mg / 100g */
+  potassiumMg: number;
   /** 常用份量 g */
   commonWeight?: number;
   imageUrl?: string;

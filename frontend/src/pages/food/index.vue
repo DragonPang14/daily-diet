@@ -244,9 +244,20 @@ async function onConfirmAdd(): Promise<void> {
   });
   addShow.value = false;
   uni.showToast({ title: "已加入记录", icon: "none" });
+  // 立即刷新全局今日汇总，保证首页「已摄入」/记录页实时联动
+  await refreshSummaryQuiet();
   if (dietStore.pickMode) {
     dietStore.setPickMode(false);
     setTimeout(() => uni.switchTab({ url: "/pages/record/index" }), 400);
+  }
+}
+
+/** 静默刷新今日汇总（首页与记录页共用该 store 数据） */
+async function refreshSummaryQuiet(): Promise<void> {
+  try {
+    dietStore.setSummary(await recordApi.todaySummary());
+  } catch {
+    // 拉取失败时忽略，目标页 onShow 会再次拉取
   }
 }
 

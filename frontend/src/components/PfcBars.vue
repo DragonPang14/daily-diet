@@ -5,7 +5,7 @@
       <view class="pfc-track">
         <view class="pfc-fill" :style="{ width: row.pct + '%', background: row.color }"></view>
       </view>
-      <text class="pfc-val">{{ row.actual }} / {{ row.target }}g</text>
+      <text class="pfc-val">{{ row.valText }}</text>
     </view>
   </view>
 </template>
@@ -28,12 +28,15 @@ const props = withDefaults(
 );
 
 function row(name: string, actual: number, target: number, color: string) {
+  const a = Math.round(actual);
+  const t = Math.round(target);
+  const hasTarget = t > 0;
   return {
     name,
-    actual: Math.round(actual),
-    target: Math.round(target),
-    pct: target > 0 ? clamp((actual / target) * 100, 0, 100) : 0,
+    pct: hasTarget ? clamp((actual / target) * 100, 0, 100) : 0,
     color,
+    // 目标未设置（如未完成 Onboarding）时只展示实际值，避免出现 "X / 0g"
+    valText: hasTarget ? `${a} / ${t}g` : `${a}g / 未设置`,
   };
 }
 

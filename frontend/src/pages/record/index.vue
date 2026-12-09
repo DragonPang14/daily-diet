@@ -6,7 +6,7 @@
         <NutriRing
           :percent="ringPercent"
           :center-text="String(Math.round(actualKcal))"
-          sub-text="/ 目标 kcal"
+          :sub-text="hasTarget ? '/ 目标 kcal' : '未设置目标'"
           :size="220"
           :thickness="20"
         />
@@ -19,7 +19,8 @@
             :fat-actual="summary?.totalFatG || 0"
             :fat-target="summary?.targetFatG || 0"
           />
-          <view class="hint">目标 {{ Math.round(targetKcal) }} kcal · 还差 {{ Math.round(remainKcal) }} kcal</view>
+          <view class="hint" v-if="hasTarget">目标 {{ Math.round(targetKcal) }} kcal · 还差 {{ Math.round(remainKcal) }} kcal</view>
+          <view class="hint" v-else>未设置目标，完善个人资料后可查看目标进度</view>
         </view>
       </view>
     </view>
@@ -84,6 +85,8 @@ const summary = computed(() => dietStore.todaySummary);
 const actualKcal = computed(() => Number(summary.value?.totalKcal) || 0);
 const targetKcal = computed(() => Number(summary.value?.targetKcal) || 0);
 const remainKcal = computed(() => Math.max(targetKcal.value - actualKcal.value, 0));
+/** 是否存在有效目标（未完成 Onboarding 时目标恒为 0） */
+const hasTarget = computed(() => targetKcal.value > 0);
 const ringPercent = computed(() =>
   targetKcal.value > 0 ? clamp(actualKcal.value / targetKcal.value, 0, 1) : 0
 );

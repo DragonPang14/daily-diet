@@ -34,6 +34,13 @@
       </view>
     </view>
 
+    <!-- 目标未设置提示（未完成 Onboarding） -->
+    <view v-if="!hasTarget" class="target-tip" @click="goOnboarding">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">尚未设置目标，完善个人资料后可查看热量与碳蛋脂进度</text>
+      <text class="tip-go">去完善 ›</text>
+    </view>
+
     <!-- 近 7 天打卡 -->
     <view v-if="achievement" class="banner">
       🎉 近 7 天打卡 <text class="banner-num">{{ achievement.activeDays }}/{{ achievement.totalDays }}</text> 天，继续保持！
@@ -118,8 +125,16 @@ const actualKcal = computed(() => Number(summary.value?.totalKcal) || 0);
 const targetKcal = computed(() => Number(summary.value?.targetKcal) || recipe.value?.targetKcal || 0);
 const remainKcal = computed(() => Math.max(targetKcal.value - actualKcal.value, 0));
 const ringPercent = computed(() => (targetKcal.value > 0 ? actualKcal.value / targetKcal.value : 0));
-const ringCenter = computed(() => `${Math.round(clamp(ringPercent.value, 0, 1) * 100)}%`);
-const ringSub = computed(() => "已摄入");
+/** 是否存在有效目标（未完成 Onboarding 时目标恒为 0） */
+const hasTarget = computed(() => targetKcal.value > 0);
+const ringCenter = computed(() =>
+  hasTarget.value ? `${Math.round(clamp(ringPercent.value, 0, 1) * 100)}%` : "--"
+);
+const ringSub = computed(() => (hasTarget.value ? "已摄入" : "未设置目标"));
+
+function goOnboarding(): void {
+  uni.navigateTo({ url: "/pages/onboarding/index" });
+}
 
 interface MealGroup {
   mealType: number;
@@ -308,6 +323,28 @@ function goRecipe(): void {
 .banner-num {
   color: #d48806;
   font-weight: 700;
+}
+.target-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: #fff7e6;
+  border: 1rpx solid #ffe0a3;
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  font-size: 22rpx;
+  color: #b76b00;
+}
+.tip-icon {
+  flex: none;
+}
+.tip-text {
+  flex: 1;
+}
+.tip-go {
+  flex: none;
+  color: #d48806;
+  font-weight: 600;
 }
 .sec-head {
   display: flex;
