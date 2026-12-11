@@ -11,6 +11,8 @@ node_modules
 .DS_Store
 dist
 *.local
+# 微信小程序代码上传密钥，禁止提交
+*.wx.key
 
 # Editor directories and files
 .idea
